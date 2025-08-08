@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main_cls{
+            text-align: center;
+            flex:content;
+            justify-content: center;
+        }
+    </style>
+     
+    
+</head>
+<body>
+
+     <div class="main_cls">
+        <h1 id="text">Click on this button</h1>
+        <button onclick="click_here()">click this to change</button>
+     </div>
+     <script>
+        function click_here(){
+            document.getElementById("text").innerHTML="You have clicked the button";
+        }
+     </script>
+</body>
+</html>

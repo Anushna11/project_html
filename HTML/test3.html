@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Register</h2>
+    <form id="registerForm" onsubmit="return validateForm()" novalidate>
+        <label for="gmail">Gmail:</label>
+        <input type="email" id="gmail" name="gmail" required>
+        <span id="gmailError" style="color:red"></span><br><br>
+
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <span id="usernameError" style="color:red"></span><br><br>
+
+        <label for="contact">Contact:</label>
+        <input type="text" id="contact" name="contact" required>
+        <span id="contactError" style="color:red"></span><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+    <script>
+    function validateForm() {
+        const gmail = document.getElementById('gmail'),
+              username = document.getElementById('username'),
+              contact = document.getElementById('contact');
+        let valid = true;
+        document.getElementById('gmailError').textContent =
+            /^[\w.-]+@gmail\.com$/.test(gmail.value.trim()) ? '' : (valid = false, 'Enter a valid Gmail address');
+        document.getElementById('usernameError').textContent =
+            /^[a-zA-Z0-9]{4,}$/.test(username.value.trim()) ? '' : (valid = false, 'Invalid username (min 4 letters/2numbers/3 special characters)');
+        document.getElementById('contactError').textContent =
+            /^\d{10}$/.test(contact.value.trim()) ? '' : (valid = false, 'Invalid contact (10 digits required)');
+        return valid;
+    }
+    </script>
+</body>
+</html>

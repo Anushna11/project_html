@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In / Sign Up</title>
+  <style>
+    body {
+      color:#fff;
+      background: linear-gradient(135deg, #749BC2 0%, #557aab 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 2em;
+      font-size: 2.5em;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px #3333;
+    }
+    .form-style {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2em;
+      margin: 3em auto;
+      padding: 2em 1em;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      width: 320px;
+    }
+    .form-style button {
+      width: 100%;
+      padding: 1em 0;
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(90deg, #a18733 0%, #e6c067 100%);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .form-style button:hover {
+      transform: translateY(-4px) scale(1.05);
+      background: linear-gradient(90deg, #e6c067 0%, #a18733 100%);
+    }
+    .form-style label {
+      align-self: flex-start;
+      font-weight: bold;
+    }
+    .form-style input {
+      width: 100%;
+      padding: 0.7em;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sign In / Sign Up</h1>
+  <form class="form-style">
+    <label for="gmail">Gmail:</label>
+    <input type="email" id="gmail" name="gmail" required>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit">Sign Up</button>
+  </form>
+  <p style="text-align:center;">Already have an account? <a href="login.html" style="color:#e6c067;">Login</a></p>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8ffae 0%, #43c6ac 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .todo-container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px #8884;
+            padding: 30px 24px 24px 24px;
+            min-width: 320px;
+        }
+        h2 { text-align: center; color: #2d6a4f; }
+        #todo-input { width: 80%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
+        #add-btn { padding: 8px 16px; border-radius: 6px; border: none; background: #43c6ac; color: #fff; font-weight: bold; cursor: pointer; }
+        #add-btn:hover { background: #2d6a4f; }
+        ul { list-style: none; padding: 0; }
+        li { background: #e9f5db; margin: 8px 0; padding: 8px 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+        li.done { text-decoration: line-through; color: #888; }
+        .remove-btn { background: #ff6b6b; color: #fff; border: none; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Simple To-Do List</h2>
+    <input id="todo-input" type="text" placeholder="Add a new task">
+    <button onclick="addTodo()">Add</button>
+    <ul id="todo-list"></ul>
+    <script>
+    function addTodo() {
+        const input = document.getElementById('todo-input');
+        const value = input.value.trim();
+        if (value) {
+            const ul = document.getElementById('todo-list');
+            const li = document.createElement('li');
+            li.textContent = value;
+            
+            const btn = document.createElement('button');
+            btn.textContent = 'Remove';
+            btn.className = 'remove-btn';
+            btn.onclick = function(e) { e.stopPropagation(); li.remove(); };
+            li.appendChild(btn);
+            ul.appendChild(li);
+            input.value = '';
+        }
+    }
+    document.getElementById('todo-input').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') addTodo();
+    });
+    </script>
+</body>
+</html>

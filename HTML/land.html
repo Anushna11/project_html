@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compressed Single Page</title>
+  <style>
+    body {
+      color:#fff;
+      background: linear-gradient(135deg, #749BC2 0%, #557aab 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 2em;
+      font-size: 2.5em;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px #3333;
+    }
+    .button-style, .form-style {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2em;
+      margin: 3em auto;
+      padding: 2em 1em;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      width: 320px;
+    }
+    .button-style button, .form-style button {
+      width: 100%;
+      padding: 1em 0;
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(90deg, #a18733 0%, #e6c067 100%);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .button-style button:hover, .form-style button:hover {
+      transform: translateY(-4px) scale(1.05);
+      background: linear-gradient(90deg, #e6c067 0%, #a18733 100%);
+    }
+    .form-style label {
+      align-self: flex-start;
+      font-weight: bold;
+    }
+    .form-style input {
+      width: 100%;
+      padding: 0.7em;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    section {
+      padding-bottom: 50px;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <section id="home">
+    <h1>Welcome</h1>
+    <div class="button-style">
+      <a href="login.html"><button>Login</button></a>
+      <a href="signin.html"><button>Sign In / Sign Up</button></a>
+    </div>
+  </section>
+
+</body>
+</html>

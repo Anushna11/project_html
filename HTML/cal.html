@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .calc-container {
+            background: rgba(255,255,255,0.85);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px #8884;
+            padding: 30px 20px 20px 20px;
+        }
+        h2 { text-align: center; color: #4b3c7a; }
+        button { font-size: 1.1em; }
+        #Display { background: #f7f7fa; border-radius: 8px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+     
+    <div class="calc-container">
+    <h2>Calculator</h2>
+    <input type="text" id="Display" readonly style="width:220px;height:30px;font-size:18px;margin-bottom:10px;">
+    <div style="max-width:230px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+        <button onclick="add_value('(')">(</button>
+        <button onclick="add_value(')')">)</button>
+        <button onclick="percent()">%</button>
+        <button onclick="negate()">+/-</button>
+        <button onclick="add_value('7')">7</button>
+        <button onclick="add_value('8')">8</button>
+        <button onclick="add_value('9')">9</button>
+        <button onclick="add_value('/')">/</button>
+        <button onclick="add_value('4')">4</button>
+        <button onclick="add_value('5')">5</button>
+        <button onclick="add_value('6')">6</button>
+        <button onclick="add_value('*')">*</button>
+        <button onclick="add_value('1')">1</button>
+        <button onclick="add_value('2')">2</button>
+        <button onclick="add_value('3')">3</button>
+        <button onclick="add_value('-')">-</button>
+        <button onclick="add_value('0')">0</button>
+        <button onclick="add_value('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="add_value('+')">+</button>
+        <button onclick="ClearDisplay()">C</button>
+        <button onclick="Backspace()">⌫</button>
+    </div>
+    <script>
+         
+        function percent() {
+            let disp = document.getElementById("Display");
+            if (disp.value) {
+                disp.value = (parseFloat(disp.value) / 100).toString();
+            }
+        }
+
+         
+        function negate() {
+            let disp = document.getElementById("Display");
+            if (disp.value) {
+                if (disp.value.startsWith('-')) {
+                    disp.value = disp.value.substring(1);
+                } else {
+                    disp.value = '-' + disp.value;
+                }
+            }
+        }
+        function ClearDisplay(){
+            document.getElementById("Display").value='';
+        }
+        function add_value(Digit){
+            document.getElementById("Display").value+=Digit;
+        }
+        function calculate(){
+            let exp = document.getElementById("Display").value;
+            try {
+                document.getElementById("Display").value = eval(exp);
+            } catch {
+                document.getElementById("Display").value = 'Error';
+            }
+        }
+        function Backspace(){
+            let disp = document.getElementById("Display");
+            disp.value = disp.value.slice(0, -1);
+        }
+    </script>
+</body>
+</html>

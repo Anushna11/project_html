@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRECW Students</title>
+    <style>
+        h1 {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: moccasin;
+            font-size: 30px;
+        }
+        body {
+            background-color: white;
+            min-height: 100vh;
+        }
+        #container {
+            backdrop-filter: blur(20px);
+            padding: 20px 30px;
+            color: black;
+        }
+        .divclass {
+            background-color: lightskyblue;
+            text-align: right;
+        }
+        header { color: blue; text-align: center; background-color: lightgray; }
+        .dark-mode { background: #222; color: #eee; }
+        .dark-mode header { background: #333; color: #7ec8e3; }
+        .dark-mode body { background: #222 !important; }
+        .news { background: #f9f9f9; border: 1px solid #ccc; padding: 10px; margin: 20px 0; }
+        footer { background: #222; color: #fff; text-align: center; padding: 10px 0; margin-top: 30px; }
+        .toggle-btn { position: fixed; top: 10px; right: 10px; z-index: 100; }
+    </style>
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+        function addTodo() {
+            const input = document.getElementById('new-todo');
+            const value = input.value.trim();
+            if (value) {
+                const ul = document.getElementById('todo-list');
+                const li = document.createElement('li');
+                li.textContent = value;
+                li.onclick = function () { this.remove(); };
+                ul.appendChild(li);
+                input.value = '';
+            }
+        }
+        window.onload = function () {
+            const items = document.querySelectorAll('#todo-list li');
+            items.forEach(item => item.onclick = function () { this.remove(); });
+        }
+    </script>
+</head>
+<body>
+    <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+    <header>
+        <img src="logo.png" alt="MRECW Logo" class="logo" onerror="this.style.display='none'">
+        <h1>MRECW Students Portal</h1>
+        <nav>
+            <ul>
+                <li>MENU</li>
+                <li>LOGIN</li>
+                <li>CONTACT</li>
+            </ul>
+        </nav>
+    </header>
+    <section id="sec1">
+        <h>Select below</h>
+        <select>
+            <option>student</option>
+            <option>class</option>
+            <option>course</option>
+        </select>
+        <div class="news">
+            <h3>News & Announcements</h3>
+            <ul>
+                <li>Admissions open for 2025 batch!</li>
+                <li>AI Workshop on July 10th.</li>
+                <li>Semester exams from August 1st.</li>
+            </ul>
+        </div>
+        <div class="container">
+            <h2>Login</h2>
+            <form>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <a href="#" style="float:right;font-size:small;">Forgot Password?</a>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account?
+                <a href="https://www.google.com" target="_blank"><button type="button">Click here</button></a>
+            </p>
+        </div>
+    </section>
+    <div class="container lists">
+        <h3>To-Do List</h3>
+        <input id="new-todo" type="text" placeholder="Add new task">
+        <button onclick="addTodo()">Add</button>
+        <ul id="todo-list">
+            <li>STUDY</li>
+            <li>PLAN</li>
+            <li>EXECUTE</li>
+        </ul>
+        <small>Click any item to remove it.</small>
+        <h3>Courses</h3>
+        <ol>
+            <li>AI</li>
+            <li>ML</li>
+            <li>DL</li>
+        </ol>
+        <p>HELLO<br>STUDENTS</p>
+        <!-- Image removed as requested -->
+    </div>
+    <footer>
+        <p>Contact: info@mrecw.ac.in | +91-1234567890</p>
+        <p>
+            <a href="#" style="color:#7ec8e3;">Instagram</a> |
+            <a href="#" style="color:#7ec8e3;">Facebook</a> |
+            <a href="#" style="color:#7ec8e3;">Twitter</a>
+        </p>
+        <p>&copy; 2025 MRECW Students Portal</p>
+    </footer>
+</body>
+</html>

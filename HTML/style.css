@@ -1,0 +1,22 @@
+h1 {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: moccasin;
+  font-size: 30px;
+}
+body{
+    background-color: lightslategray;background: url("https://www.imageshine.in/uploads/gallery/Abstract-blue-geometric-shapes-background.jpg");
+ 
+background-repeat: no-repeat;
+background-attachment: fixed;
+ 
+ 
+}
+#container {
+  backdrop-filter: blur(20px);
+  padding: 20px 30px;
+  color:black;
+}
+.divclass {
+  background-color: lightskyblue;
+  text-align: right;
+}

@@ -1,0 +1,161 @@
+<body style="min-height:100vh; background: linear-gradient(120deg, #232526 0%, #414345 40%, #8f94fb 100%); display:flex; align-items:center; justify-content:center; margin:0;">
+<section class="button-style" style="background: #000; box-shadow: 0 4px 24px #0004; width:100vw; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0; padding:0;">
+    <h1 style="color:#ffe066; margin-bottom: 0.5em; text-shadow: 0 4px 24px #000a, 2px 2px 8px #3333; font-family: 'Segoe UI Black', 'Segoe UI', Arial, sans-serif; font-size: 2.8em; letter-spacing: 3px; background:#000; width:100vw; padding:1em 0; margin-top:0; text-align:center;">WELCOME</h1>
+    <div style="display: flex; gap: 1em; margin-bottom: 1.5em; justify-content: center;">
+        <button id="showLogin" type="button" style="background: linear-gradient(90deg, #4e54c8 0%, #8f94fb 100%); color: #fff; border: none; border-radius: 8px; padding: 0.7em 2em; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: background 0.2s; box-shadow:0 2px 8px #0002;">Login</button>
+        <button id="showSignup" type="button" style="background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%); color: #fff; border: none; border-radius: 8px; padding: 0.7em 2em; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: background 0.2s; box-shadow:0 2px 8px #0002;">Sign Up</button>
+    </div>
+    <div style="text-align:center; margin-bottom:1em;">
+        <span style="color:#ffe066; font-size:1.1em;">✨ Secure, Fast & Easy Access ✨</span>
+    </div>
+    <form id="loginForm" style="display: block; width: 100%; background: rgba(255,255,255,0.13); border-radius: 12px; padding: 1em 0; transition: all 0.4s; box-shadow:0 2px 12px #0002;">
+        <h2 style="text-align:center; color:#fff;">Login</h2>
+        <div id="loginError" style="color:#ffb3b3; text-align:center; min-height:1.5em;"></div>
+        <input id="loginUsername" type="text" placeholder="Username" required style="width:90%;margin:0.5em 0;padding:0.5em; border-radius:6px; border:none;">
+        <div style="position:relative; width:90%; margin:0.5em auto;">
+            <input id="loginPassword" type="password" placeholder="Password" required style="width:100%;padding:0.5em; border-radius:6px; border:none;">
+            <span id="toggleLoginPassword" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; color:#888;">👁️</span>
+        </div>
+        <button type="submit" style="width:95%; background: linear-gradient(90deg, #a18733 0%, #e6c067 100%); color:#fff; border:none; border-radius:8px; padding:0.7em 0; font-size:1.1em; font-weight:bold; margin-top:0.5em;">Login</button>
+        <div style="text-align:right; margin:0.5em 5% 0 0;">
+            <a href="#" id="forgotPassword" style="color:#e6c067; text-decoration:none; font-size:0.95em;">Forgot password?</a>
+        </div>
+        <div style="text-align:center; margin-top:1em;">
+            <span style="color:#fff;">Don't have an account?</span>
+            <a href="#" id="quickToSignup" style="color:#43cea2; text-decoration:underline; cursor:pointer;">Sign Up</a>
+        </div>
+    </form>
+    <form id="signupForm" style="display: none; width: 100%; background: rgba(255,255,255,0.13); border-radius: 12px; padding: 1em 0; transition: all 0.4s; box-shadow:0 2px 12px #0002;">
+        <h2 style="text-align:center; color:#fff;">Sign Up</h2>
+        <div id="signupError" style="color:#ffb3b3; text-align:center; min-height:1.5em;"></div>
+        <input id="signupUsername" type="text" placeholder="Username" required style="width:90%;margin:0.5em 0;padding:0.5em; border-radius:6px; border:none;">
+        <input id="signupEmail" type="email" placeholder="Email" required style="width:90%;margin:0.5em 0;padding:0.5em; border-radius:6px; border:none;">
+        <div style="position:relative; width:90%; margin:0.5em auto;">
+            <input id="signupPassword" type="password" placeholder="Password" required style="width:100%;padding:0.5em; border-radius:6px; border:none;">
+            <span id="toggleSignupPassword" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; color:#888;">👁️</span>
+        </div>
+        <button type="submit" style="width:95%; background: linear-gradient(90deg, #a18733 0%, #e6c067 100%); color:#fff; border:none; border-radius:8px; padding:0.7em 0; font-size:1.1em; font-weight:bold; margin-top:0.5em;">Sign Up</button>
+        <div style="text-align:center; margin-top:1em;">
+            <span style="color:#fff;">Already have an account?</span>
+            <a href="#" id="quickToLogin" style="color:#4e54c8; text-decoration:underline; cursor:pointer;">Login</a>
+        </div>
+    </form>
+    <div id="successMsg" style="display:none; text-align:center; color:#43cea2; font-weight:bold; margin-top:1em; font-size:1.1em;"></div>
+    <div style="text-align:center; margin-top:2em;">
+        <span style="color:#fff; font-size:0.95em;">Need help? <a href="#" id="helpLink" style="color:#ffe066; text-decoration:underline;">Contact Support</a></span>
+    </div>
+    </section>
+</body>
+<script>
+    const showLogin = document.getElementById('showLogin');
+    const showSignup = document.getElementById('showSignup');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const loginError = document.getElementById('loginError');
+    const signupError = document.getElementById('signupError');
+    const successMsg = document.getElementById('successMsg');
+    const quickToSignup = document.getElementById('quickToSignup');
+    const quickToLogin = document.getElementById('quickToLogin');
+    const forgotPassword = document.getElementById('forgotPassword');
+    // Password toggles
+    const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+    const loginPassword = document.getElementById('loginPassword');
+    const toggleSignupPassword = document.getElementById('toggleSignupPassword');
+    const signupPassword = document.getElementById('signupPassword');
+
+    function showLoginForm() {
+        loginForm.style.display = 'block';
+        signupForm.style.display = 'none';
+        loginError.textContent = '';
+        signupError.textContent = '';
+        successMsg.style.display = 'none';
+    }
+    function showSignupForm() {
+        loginForm.style.display = 'none';
+        signupForm.style.display = 'block';
+        loginError.textContent = '';
+        signupError.textContent = '';
+        successMsg.style.display = 'none';
+    }
+    showLogin.onclick = showLoginForm;
+    showSignup.onclick = showSignupForm;
+    if (quickToSignup) quickToSignup.onclick = showSignupForm;
+    if (quickToLogin) quickToLogin.onclick = showLoginForm;
+
+    // Show/hide password
+    toggleLoginPassword.onclick = function() {
+        if (loginPassword.type === 'password') {
+            loginPassword.type = 'text';
+            toggleLoginPassword.textContent = '🙈';
+        } else {
+            loginPassword.type = 'password';
+            toggleLoginPassword.textContent = '👁️';
+        }
+    };
+    toggleSignupPassword.onclick = function() {
+        if (signupPassword.type === 'password') {
+            signupPassword.type = 'text';
+            toggleSignupPassword.textContent = '🙈';
+        } else {
+            signupPassword.type = 'password';
+            toggleSignupPassword.textContent = '👁️';
+        }
+    };
+
+    // Demo validation and success
+    loginForm.onsubmit = function(e) {
+        e.preventDefault();
+        loginError.textContent = '';
+        successMsg.style.display = 'none';
+        const user = document.getElementById('loginUsername').value.trim();
+        const pass = loginPassword.value.trim();
+        if (!user || !pass) {
+            loginError.textContent = 'Please enter both username and password.';
+            return;
+        }
+        // Demo: always success
+        loginForm.style.display = 'none';
+        successMsg.textContent = 'Login successful! (Demo only)';
+        successMsg.style.display = 'block';
+    };
+    signupForm.onsubmit = function(e) {
+        e.preventDefault();
+        signupError.textContent = '';
+        successMsg.style.display = 'none';
+        const user = document.getElementById('signupUsername').value.trim();
+        const email = document.getElementById('signupEmail').value.trim();
+        const pass = signupPassword.value.trim();
+        if (!user || !email || !pass) {
+            signupError.textContent = 'Please fill all fields.';
+            return;
+        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            signupError.textContent = 'Please enter a valid email address.';
+            return;
+        }
+        if (pass.length < 6) {
+            signupError.textContent = 'Password must be at least 6 characters.';
+            return;
+        }
+        // Demo: always success
+        signupForm.style.display = 'none';
+        successMsg.textContent = 'Sign up successful! (Demo only)';
+        successMsg.style.display = 'block';
+    };
+
+    // Forgot password demo
+    if (forgotPassword) {
+        forgotPassword.onclick = function(e) {
+            e.preventDefault();
+            loginError.textContent = 'Password reset is not implemented in this demo.';
+        };
+    }
+    // Help link demo
+    const helpLink = document.getElementById('helpLink');
+    if (helpLink) {
+        helpLink.onclick = function(e) {
+            e.preventDefault();
+            alert('For support, email: support@example.com');
+        };
+    }
+</script>
